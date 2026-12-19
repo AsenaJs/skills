@@ -16,11 +16,11 @@ Package versions are NOT aligned — do not assume one version number across pac
 | Package | npm | Version | Peer deps |
 |---|---|---|---|
 | Core framework | `@asenajs/asena` | 0.13.1 | — (`reflect-metadata` only runtime dep) |
-| CLI | `@asenajs/asena-cli` | 0.14.0 | — (no `@asenajs/asena` dependency; reads the project's own core) |
-| Hono adapter | `@asenajs/hono-adapter` | 5.3.0 | `hono` `>=4.12.9`, `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
-| Ergenecore adapter (native Bun) | `@asenajs/ergenecore` | 5.2.0 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
+| CLI | `@asenajs/asena-cli` | 0.15.0 | — (no `@asenajs/asena` dependency; reads the project's own core) |
+| Hono adapter | `@asenajs/hono-adapter` | 5.3.1 | `hono` `>=4.12.9`, `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
+| Ergenecore adapter (native Bun) | `@asenajs/ergenecore` | 5.2.1 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
 | Auth (sessions, Better Auth, route guards) | `@asenajs/asena-auth` | 1.0.2 | core `^0.12.2 \|\| ^0.13.0`; `better-auth` `>=1.2.0 <2` optional (Better Auth provider only) |
-| Redis (cache + transports) | `@asenajs/asena-redis` | 4.1.1 | `redis` `^5.12.1`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
+| Redis (cache + transports) | `@asenajs/asena-redis` | 4.1.2 | `redis` `^5.12.1`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
 | Kafka (client + transport) | `@asenajs/asena-kafka` | 4.0.3 | `kafkajs` `^2.2.4`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
 | OpenAPI | `@asenajs/asena-openapi` | 3.2.1 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
 | OpenTelemetry | `@asenajs/asena-otel` | 3.0.3 | `@opentelemetry/*` SDK family (`api` `^1.9.0`, SDK packages `^2.6.0`), core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
