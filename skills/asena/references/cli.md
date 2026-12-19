@@ -1,6 +1,6 @@
 # Asena CLI
 
-Command and configuration reference for `@asenajs/asena-cli` (as of 0.14.x): project scaffolding, code generation, dev runs, the browser console, diagnostics, and production bundling. Requires Bun >= 1.4.0 (formatting a generated project with `bun fmt` needs Bun 1.4.4 or later); has no `@asenajs/asena` dependency — it reads the project's own core.
+Command and configuration reference for `@asenajs/asena-cli` (as of 0.14.x): project scaffolding, code generation, dev runs, the browser console, diagnostics, and production bundling. Requires Bun >= 1.4.0 (generated projects need Bun >= 1.5.0 for `bun lint` and `bun check`, >= 1.4.4 for `bun fmt`); has no `@asenajs/asena` dependency — it reads the project's own core.
 
 ## Contents
 
@@ -46,9 +46,9 @@ bun install -g @asenajs/asena-cli   # install; verify with: asena --version
 Interactive without arguments; pass flags for SSH/CI (non-TTY prompts hang — always use flags there).
 
 ```bash
-asena create my-project --adapter=hono --logger --eslint --format
-asena create . --adapter=ergenecore --no-logger --no-eslint --no-format
-asena create my-app --adapter=hono   # --adapter/--logger/--eslint/--format skip every prompt; unset ones take their defaults
+asena create my-project --adapter=hono --logger --format
+asena create . --adapter=ergenecore --no-logger --no-format
+asena create my-app --adapter=hono   # --adapter/--logger/--format skip every prompt; unset ones take their defaults
 ```
 
 | Option | Values | Default |
@@ -56,15 +56,15 @@ asena create my-app --adapter=hono   # --adapter/--logger/--eslint/--format skip
 | `[project-name]` | any string, `.` for cwd | prompted |
 | `--adapter <adapter>` | `hono`, `ergenecore` | prompted |
 | `--logger` / `--no-logger` | boolean | `true` |
-| `--eslint` / `--no-eslint` | boolean | `true` |
-| `--format` / `--no-format` | boolean — set up formatting with `bun fmt` | `true` |
-| `--prettier` / `--no-prettier` | deprecated aliases of `--format` / `--no-format`; print a warning, and contradicting `--format` is an error | — |
+| `--format` / `--no-format` | boolean — set up Bun-native lint & format (`[lint]` and `[fmt]` in `bunfig.toml`) | `true` |
+| `--eslint` | deprecated alias; prints a deprecation notice and enables the Bun-native lint & format setup | — |
+| `--prettier` / `--no-prettier` | deprecated aliases of `--format` / `--no-format`; print a deprecation notice, and contradicting `--format` is an error | — |
 | `--skip-install` | write the dependencies to `package.json` without installing | off |
 
-Emits: `src/controllers/AsenaController.ts`, `src/index.ts`, `asena-config.ts`, `.asena/config.json` (+ schema), `package.json`, `tsconfig.json`, `.gitignore`; `src/logger/logger.ts` when logger enabled; `eslint.config.cjs` when ESLint is enabled.
+Emits: `src/controllers/AsenaController.ts`, `src/index.ts`, `asena-config.ts`, `.asena/config.json` (+ schema), `package.json`, `tsconfig.json`, `.gitignore`; `src/logger/logger.ts` when logger enabled; `bunfig.toml` (`[lint]` and `[fmt]` tables) when lint & format is enabled.
 
-- **Formatting is `bun fmt`, not Prettier** — in a generated project format with `bun run format` / `bun run format:check`, never with `prettier`. With formatting on, `asena create` writes a `[fmt]` table to `bunfig.toml` and the scripts `format` (`bun fmt --no-config`) and `format:check` (`bun fmt --check --no-config`); it installs no `prettier` (`eslint-config-prettier` comes with ESLint). An existing `bunfig.toml` keeps its other settings, and keys its own `[fmt]` table already sets keep their values (named in a warning). Needs Bun 1.4.4 or later.
-- Scripts also include `typecheck` (`tsc --noEmit`), and with ESLint `lint` / `lint:fix`, with both `check` / `check:fix`.
+- **Lint, format, and type check are Bun-native (no ESLint or Prettier)** — generated projects configure `bun lint` (`[lint]`) and `bun fmt` (`[fmt]`) in `bunfig.toml`, type check with `bun check`, and install no ESLint or Prettier packages or `eslint.config.cjs`. In a generated project, never run `eslint` or `prettier`; use the `package.json` scripts below. Interactive mode offers a single `lint & format (bun)` choice. An existing `bunfig.toml` keeps its other settings, and keys its own `[fmt]` table already sets keep their values (named in a warning). Needs Bun >= 1.5.0 for `bun lint` and `bun check` (`bun fmt` needs >= 1.4.4).
+- Scripts include `typecheck` (`bun check --no-script -p tsconfig.json`), and with lint & format enabled: `lint` (`bun lint --no-script`), `lint:fix` (`bun lint --no-script --fix`), `format` (`bun fmt --no-config`), `format:check` (`bun fmt --check --no-config`), `check` (`bun run lint && bun run format:check`), and `check:fix` (`bun run lint:fix && bun run format`). A `package.json` script named `lint`, `check`, or `fmt` shadows Bun's built-in command of the same name, so scripts and direct commands pass `--no-script`.
 - Installs the version of `@asenajs/asena-cli` that is running (not the one on `PATH`) as a dev dependency; with `--skip-install`, `package.json` lists it as `latest`.
 - **Exits with code 1 when it fails** (for example, an existing `bunfig.toml` that is not valid TOML), after printing `Create failed:` with the error.
 

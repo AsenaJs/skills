@@ -357,7 +357,7 @@ await app.get('/users').expectStatus(200).expectJson([{ id: '1' }]);
 
 | Command | Effect |
 |---|---|
-| `asena create [name] --adapter=<hono\|ergenecore>` | Scaffold a project; formatting is `bun fmt` (`--format` / `--no-format`, needs Bun 1.4.4 or later); exits 1 on failure |
+| `asena create [name] --adapter=<hono\|ergenecore>` | Scaffold a project; lint, format and typecheck use Bun (`[lint]` + `[fmt]` in `bunfig.toml`, `bun check`; needs Bun >= 1.5.0 for lint/check, >= 1.4.4 for fmt); exits 1 on failure |
 | `asena generate controller\|service\|middleware\|validator\|config\|exception-handler\|websocket` (`asena g c\|s\|m\|v\|config\|eh\|ws`) | Generate a component |
 | `asena console` | Run the app in development with a browser console: component graph, runtime, endpoint tester, requests, messaging, config, exceptions. Shows every `AsenaServer` the process starts. Needs core 0.13+; refuses `NODE_ENV=production`, and core attaches nothing in an app that runs with it |
 | `asena build` | Production bundle → `dist/index.asena.js`. Does NOT rewrite your entry file; a hand-written `components:` array is yours and wins |
