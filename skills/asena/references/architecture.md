@@ -145,7 +145,7 @@ Filters (each returns a new selection):
 
 ```typescript
 const rules = [
-  app.controllers().shouldNot().dependOn(app.repositories()).because('controllers stay thin'),
+  app.controllers().shouldNot().dependOn(app.repositories()).because('controllers stay thin').allowEmpty(),
   app.services().should().haveNameMatching('*Service').allowEmpty(),
   app.files().inFolder('src/domain').shouldNot().importPackage('@asenajs/*').allowEmpty(),
   app.routes().path('/admin/**').should().beProtected().allowEmpty(),
@@ -172,6 +172,8 @@ app.files()
   .freeze('no-console');
 ```
 
+Add an `ignoring` entry only for a violation the project actually has — here, files under `src/scripts/` that use `console`. An entry that matches nothing fails the rule (`unmatched ignoring(...) entry`), so a speculative or copied exception breaks the test; remove the entry once its violation is gone.
+
 `freeze(id)` — for adopting a rule in a codebase that already breaks it. `id` must match `/^[a-z0-9-]+$/`.
 
 - Create or extend the baseline: `ASENA_ARCH_UPDATE_BASELINE=1 bun test test/architecture.test.ts`, then commit `arch-baseline/<id>.json`.
@@ -190,7 +192,7 @@ app.layered({
   },
   access: { web: ['service'], service: ['data'] },
   exhaustive: false,
-});
+}).allowEmpty();
 ```
 
 - `access` lists the layers each layer may reach; access within a layer is always allowed; a layer missing from `access` may reach no other layer.
@@ -215,7 +217,7 @@ app.adhereToDiagram(
     Service: app.services().except(app.repositories()),
     Data: app.repositories(),
   },
-);
+).allowEmpty();
 
 const modules = app.modules('src/modules/*', {
   publicApi: ['index.ts'],
@@ -225,6 +227,7 @@ const modules = app.modules('src/modules/*', {
 app.verify([...modules.rules()]);
 ```
 
+- An empty layer, ring or diagram node fails unless the rule gets `.allowEmpty()` — keep it on any layer built from an optional feature (`app.repositories()` in a project without Drizzle). `modules()` rules fail when the glob matches no folder.
 - `onion`: domain depends on nothing outer, application only on domain, adapters not on each other; `exhaustive` as in `layered`.
 - `adhereToDiagram`: only the Mermaid edges drawn are allowed; an unparsable line throws.
 - `modules(glob, { publicApi?, allow? })` treats each matching folder as a module: `beFreeOfCycles()`, `onlyUsePublicApi()` (cross-module imports and injections hit only `publicApi`, default `['index.ts']`), `onlyUseAllowed()` (the `allow` map), `beIndependent()`; `rules()` returns the first two plus `onlyUseAllowed()` when `allow` is set. `metrics()` gives afferent / efferent / instability per module; `toMermaid()` draws the module graph.
@@ -285,10 +288,18 @@ test('architecture', () => {
     ...authRules.recommended(app),
     routesDeclareAccess(app),
     ...openApiRules.recommended(app),
-    documentedRoutesDeclareInput(app).ignoring(/^POST \/auth\/logout /, 'takes no input'),
+    documentedRoutesDeclareInput(app),
   ]);
 });
 ```
+
+Only when your project has that exact finding — say a `POST /auth/logout` route that takes no input and is reported by `documentedRoutesDeclareInput` — add an exception for it:
+
+```typescript
+documentedRoutesDeclareInput(app).ignoring(/^POST \/auth\/logout /, 'takes no input');
+```
+
+An `ignoring` entry that matches no violation fails the rule (`unmatched ignoring(...) entry`), so never copy one into a project that does not produce that violation.
 
 - Every package rule already calls `.allowEmpty()`: an app that does not use the feature passes.
 - Rules that look for package components (`protectedRoutesHaveProvider`, `redisCacheDeclared`, `cacheServiceResolves`) see only the model — a provider, `@RedisCache` class or `@Redis` service registered by the entry file belongs in `include`.
