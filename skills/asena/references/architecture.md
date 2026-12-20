@@ -150,6 +150,8 @@ const rules = [
   app.files().inFolder('src/domain').shouldNot().importPackage('@asenajs/*').allowEmpty(),
   app.routes().path('/admin/**').should().beProtected().allowEmpty(),
 ];
+
+app.verify(rules);
 ```
 
 ## Rule modifiers
@@ -295,10 +297,13 @@ test('architecture', () => {
 });
 ```
 
-Only when your project has that exact finding — say a `POST /auth/logout` route that takes no input and is reported by `documentedRoutesDeclareInput` — add an exception for it:
+Only when your project has that exact finding — say a `POST /auth/logout` route that takes no input and is reported by `documentedRoutesDeclareInput` — replace the `documentedRoutesDeclareInput(app)` entry in the array with the rule carrying the exception (rules are immutable: `ignoring` returns a new rule, so a standalone statement changes nothing):
 
 ```typescript
-documentedRoutesDeclareInput(app).ignoring(/^POST \/auth\/logout /, 'takes no input');
+app.verify([
+  ...openApiRules.recommended(app),
+  documentedRoutesDeclareInput(app).ignoring(/^POST \/auth\/logout /, 'takes no input'),
+]);
 ```
 
 An `ignoring` entry that matches no violation fails the rule (`unmatched ignoring(...) entry`), so never copy one into a project that does not produce that violation.
