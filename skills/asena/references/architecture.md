@@ -146,7 +146,7 @@ Filters (each returns a new selection):
 ```typescript
 const rules = [
   app.controllers().shouldNot().dependOn(app.repositories()).because('controllers stay thin').allowEmpty(),
-  app.services().should().haveNameMatching('*Service').allowEmpty(),
+  app.services().except(app.repositories()).should().haveNameMatching('*Service').allowEmpty(),
   app.files().inFolder('src/domain').shouldNot().importPackage('@asenajs/*').allowEmpty(),
   app.routes().path('/admin/**').should().beProtected().allowEmpty(),
 ];
