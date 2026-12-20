@@ -1,7 +1,7 @@
 ---
 name: asena
-description: Guidance for AsenaJS, the Bun IoC framework with Spring Boot-style decorators and field-based DI. Use when creating or modifying AsenaJS projects or @asenajs code - controllers, routing, services, middleware, validation (route context contracts, Zod), error and exception handlers, authentication, sessions, WebSocket namespaces, Redis Streams/Kafka microservices, Redis caching, events, cron tasks, static files, Drizzle repositories, OpenAPI, OpenTelemetry, tests (mockComponent/createTestApp/createWebTest), asena CLI. Triggers - asena, asenajs, Context.define, AsenaServerFactory, createErgenecoreAdapter, createHonoAdapter, ergenecore, hono-adapter, asena-auth, @Controller, @Service, @Inject, @Value, @OnStart, @ExceptionHandler, @Catch, @NotFound, HttpException, @Protected, @Auth, @BetterAuth, AuthGuard, authComponents, requireAuthSession, @WebSocket, @MessagePattern, @Cacheable, @CachePut, @CacheEvict, @RedisCache, @StaticServe, @FrontendController, AsenaLogger, ulak, asena-config, asena doctor, asena console.
-version: 0.5.1
+description: Guidance for AsenaJS, the Bun IoC framework with Spring Boot-style decorators and field-based DI. Use when creating or modifying AsenaJS projects or @asenajs code - controllers, routing, services, middleware, validation (route context contracts, Zod), error and exception handlers, authentication, sessions, WebSocket namespaces, Redis Streams/Kafka microservices, Redis caching, events, cron tasks, static files, Drizzle repositories, OpenAPI, OpenTelemetry, tests (mockComponent/createTestApp/createWebTest), architecture tests (loadArchProject, layered rules, package rule packs), asena CLI. Triggers - asena, asenajs, Context.define, AsenaServerFactory, createErgenecoreAdapter, createHonoAdapter, ergenecore, hono-adapter, asena-auth, @Controller, @Service, @Inject, @Value, @OnStart, @ExceptionHandler, @Catch, @NotFound, HttpException, @Protected, @Auth, @BetterAuth, AuthGuard, authComponents, requireAuthSession, @WebSocket, @MessagePattern, @Cacheable, @CachePut, @CacheEvict, @RedisCache, @StaticServe, @FrontendController, AsenaLogger, ulak, asena-config, asena doctor, asena console, loadArchProject, @asenajs/asena/arch, architecture test, ArchRule, ArchRuleError, presets.recommended, drizzleRules, authRules.
+version: 0.6.0
 license: MIT
 ---
 
@@ -11,23 +11,25 @@ AsenaJS is a decorator-based IoC web framework that runs ONLY on Bun. It looks l
 
 ## Version matrix
 
-Package versions are NOT aligned — do not assume one version number across packages. As of this skill's sync (the `@asenajs/asena` 0.13.1 release). If an installed package resolves lower than the table shows, the behaviour this file describes for it may not apply — check before relying on it.
+Package versions are NOT aligned — do not assume one version number across packages. As of this skill's sync (the `@asenajs/asena` 0.13.2 release). If an installed package resolves lower than the table shows, the behaviour this file describes for it may not apply — check before relying on it.
 
 | Package | npm | Version | Peer deps |
 |---|---|---|---|
-| Core framework | `@asenajs/asena` | 0.13.1 | — (`reflect-metadata` only runtime dep) |
+| Core framework | `@asenajs/asena` | 0.13.2 | — (`reflect-metadata` only runtime dep) |
 | CLI | `@asenajs/asena-cli` | 0.15.0 | — (no `@asenajs/asena` dependency; reads the project's own core) |
 | Hono adapter | `@asenajs/hono-adapter` | 5.3.1 | `hono` `>=4.12.9`, `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
 | Ergenecore adapter (native Bun) | `@asenajs/ergenecore` | 5.2.1 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
-| Auth (sessions, Better Auth, route guards) | `@asenajs/asena-auth` | 1.0.2 | core `^0.12.2 \|\| ^0.13.0`; `better-auth` `>=1.2.0 <2` optional (Better Auth provider only) |
-| Redis (cache + transports) | `@asenajs/asena-redis` | 4.1.2 | `redis` `^5.12.1`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
-| Kafka (client + transport) | `@asenajs/asena-kafka` | 4.0.3 | `kafkajs` `^2.2.4`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
-| OpenAPI | `@asenajs/asena-openapi` | 3.2.1 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
+| Auth (sessions, Better Auth, route guards) | `@asenajs/asena-auth` | 1.1.0 | core `^0.12.2 \|\| ^0.13.0`; `better-auth` `>=1.2.0 <2` optional (Better Auth provider only) |
+| Redis (cache + transports) | `@asenajs/asena-redis` | 4.2.0 | `redis` `^5.12.1`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
+| Kafka (client + transport) | `@asenajs/asena-kafka` | 4.1.0 | `kafkajs` `^2.2.4`, core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
+| OpenAPI | `@asenajs/asena-openapi` | 3.3.0 | `zod` `^4.3.6`, core `^0.12.0 \|\| ^0.13.0` |
 | OpenTelemetry | `@asenajs/asena-otel` | 3.0.3 | `@opentelemetry/*` SDK family (`api` `^1.9.0`, SDK packages `^2.6.0`), core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
-| Drizzle ORM | `@asenajs/asena-drizzle` | 4.1.2 | `drizzle-orm` `^0.45.2` (+ `pg` `>=8` or `mysql2` `>=2` per driver), core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
+| Drizzle ORM | `@asenajs/asena-drizzle` | 4.2.0 | `drizzle-orm` `^0.45.2` (+ `pg` `>=8` or `mysql2` `>=2` per driver), core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
 | Logger | `@asenajs/asena-logger` | 3.0.3 | core `^0.11.0 \|\| ^0.12.0 \|\| ^0.13.0` |
 
 Both adapters and `asena-openapi` peer `@asenajs/asena` `^0.12.0 || ^0.13.0`; `asena-auth` peers `^0.12.2 || ^0.13.0`, is adapter-agnostic, and ships a `@asenajs/asena-auth/testing` subpath — on core 0.12 it needs ergenecore 5.0.2+ or hono-adapter 5.0.3+ (cookie deletion with attributes, `Set-Cookie` kept on error responses), on core 0.13 ergenecore 5.1.0+ or hono-adapter 5.2.0+; the other add-ons (redis, kafka, otel, drizzle, logger) peer `^0.11.0 || ^0.12.0 || ^0.13.0`. On core 0.13 every `@asenajs/*` package that peers core must be a release that accepts 0.13 — ergenecore 5.1.0, hono-adapter 5.2.0, asena-openapi 3.2.1, asena-auth 1.0.1, asena-redis 4.1.0, asena-kafka 4.0.2, asena-otel 3.0.2, asena-drizzle 4.1.1, asena-logger 3.0.2 or later; earlier releases do not accept 0.13 as a peer. `reflect-metadata` comes in through core. `asena-cli` 0.11.0 depends on `@asenajs/asena` `^0.11.0` (0.11.1 and later have no core dependency): on a 0.12 or 0.13 project it nests a second copy at `node_modules/@asenajs/asena-cli/node_modules/@asenajs/asena` that app code never resolves but `asena doctor`'s `duplicate-packages` check reports — upgrade the CLI to remove it. Every package requires **Bun >= 1.4.0**. There is no Node.js support — both adapters bind to `Bun.serve()`.
+
+Architecture testing (`@asenajs/asena/arch`) needs core **0.13.2**. The package rule packs — `@asenajs/asena-drizzle/arch` (4.2.0), `@asenajs/asena-redis/arch` (4.2.0), `@asenajs/asena-auth/arch` (1.1.0), `@asenajs/asena-openapi/arch` (3.3.0), `@asenajs/asena-kafka/arch` (4.1.0) — import it, so they need core 0.13.2 too, even though each package's peer range still accepts older cores for its main entry. drizzle, redis, openapi and kafka publish an `exports` map (`.`, `./arch`, `./package.json`): import from the package name or a listed subpath, never from `dist/...`.
 
 Error handling follows `@asenajs/asena` **0.13.0**: `@ExceptionHandler` / `@Catch` / `@NotFound`, the `@asenajs/asena/exception` subpath and the ready-made status exceptions (`NotFoundException`, …) need core 0.13.0; `@Config.onError` / `onNotFound` are deprecated in 0.13.0 and removed in 1.0.
 
@@ -104,7 +106,7 @@ Rules:
 
 ## Import cheatsheet
 
-All **core** decorators come from `@asenajs/asena` subpaths. Only `Context` (type, and the `Context.define()` value), the middleware/validator/config base classes, and adapter built-ins come from the adapter package (`@asenajs/ergenecore` or `@asenajs/hono-adapter`). Add-on packages export their own decorators: `@Database`/`@Repository`/`@Drizzle`/`@Transaction` (`@asenajs/asena-drizzle`), `@Redis`/`@RedisCache`/`@Cacheable`/`@CachePut`/`@CacheEvict`/`@CacheConfig` (`@asenajs/asena-redis`), `@Kafka` (`@asenajs/asena-kafka`), `@Otel` (`@asenajs/asena-otel`), `@Hidden` (`@asenajs/asena-openapi`), `@Auth`/`@BetterAuth` (`@asenajs/asena-auth`).
+All **core** decorators come from `@asenajs/asena` subpaths. Only `Context` (type, and the `Context.define()` value), the middleware/validator/config base classes, and adapter built-ins come from the adapter package (`@asenajs/ergenecore` or `@asenajs/hono-adapter`). Add-on packages export their own decorators: `@Database`/`@Repository`/`@Drizzle`/`@Transaction` (`@asenajs/asena-drizzle`), `@Redis`/`@RedisCache`/`@Cacheable`/`@CachePut`/`@CacheEvict`/`@CacheConfig` (`@asenajs/asena-redis`), `@Kafka` (`@asenajs/asena-kafka`), `@Otel` (`@asenajs/asena-otel`), `@Hidden` (`@asenajs/asena-openapi`), `@Auth`/`@BetterAuth` (`@asenajs/asena-auth`). Architecture rule packs come from each package's `/arch` subpath: `drizzleRules` (`@asenajs/asena-drizzle/arch`), `redisRules` / `noCachedRouteHandlers` (`@asenajs/asena-redis/arch`), `authRules` / `routesDeclareAccess` (`@asenajs/asena-auth/arch`), `openApiRules` / `documentedRoutesDeclareInput` (`@asenajs/asena-openapi/arch`), `kafkaRules` (`@asenajs/asena-kafka/arch`).
 
 | Import from | Symbols |
 |---|---|
@@ -121,6 +123,7 @@ All **core** decorators come from `@asenajs/asena` subpaths. Only `Context` (typ
 | `@asenajs/asena/event` | `On`, `emitter`, `EventEmitter` |
 | `@asenajs/asena/schedule` | `CronRunner`, `AsenaSchedule` (type) |
 | `@asenajs/asena/test` | `mockComponent`, `mockComponentAsync`, `createTestApp`, `createWebTest`, `silentLogger`, `createTestUlakStub`, `createMockFromClass`, `createDeepMock` |
+| `@asenajs/asena/arch` | `loadArchProject`, `presets`, `ArchLoadError`, `ArchRuleError`, types (`ArchProject`, `ArchRule`, `ArchComponent`, `ArchRoute`, `ArchFile`, `ArchMethod`, `ArchFinding`, `ArchViolation`, `ArchProjectOptions`, selection types, …) — core 0.13.2+ |
 | `@asenajs/asena/http-status` | `HttpStatus` |
 | `@asenajs/asena/web-types` | `HttpMethod`, status-code enums (`ClientErrorStatusCode`, `ServerErrorStatusCode`, …) |
 | `@asenajs/asena/middleware` | `AsenaMiddlewareService`, `AsenaValidationService` (framework base abstractions — app code normally extends the ADAPTER's classes instead) |
@@ -190,6 +193,7 @@ Asena promotes a strict layered architecture: `Request → Controller → Servic
 - **Services own the business invariants.** Stock checks, state transitions, ownership rules live in the service — not in the controller and not in the repository. Route context contracts and validators check request *shape*; services check *meaning*.
 - **Write object-oriented code.** Model a domain as a service with intention-revealing methods (`reserveStock()`, `cancelOrder()`), not a data bag mutated from outside. Keep layer types where they belong: only controllers touch `Context`; repositories return domain data, never HTTP concerns.
 - **Match the project's existing layout.** The CLI scaffolds type-based folders (`src/controllers/`, `src/services/`, …); follow whatever structure the project already uses instead of inventing a new one. If the existing code deliberately violates a boundary above, flag it to the user — don't silently rewrite it, and don't copy the violation into new code.
+- **Enforce the boundaries in a test.** `@asenajs/asena/arch` (core 0.13.2+) turns them into `bun test` rules — `presets.recommended(app)`, `app.layered({ ... })`, the package packs — see `references/architecture.md`.
 
 ## Middleware and validation
 
@@ -353,6 +357,8 @@ await app.get('/users').expectStatus(200).expectJson([{ id: '1' }]);
 - `components` needs only the **roots**: every class reachable through `@Inject(SomeClass)` is registered automatically. A dependency injected **by name** (`@Inject('UserService')`) has no class to follow — list it or override it, or the boot fails with `createTestApp: missing dependencies:` naming the component and field.
 - Default `port: 0` (kernel-assigned free port) — never hardcode test ports.
 
+Architecture rules are a separate tool from `@asenajs/asena/arch`: `const app = await loadArchProject()` builds a model from the source folder (the entry file is read, never imported) and `app.verify([...presets.recommended(app)])` fails the test on a violation — see `references/architecture.md`.
+
 ## CLI quickstart
 
 | Command | Effect |
@@ -408,6 +414,7 @@ Read the reference before writing code in its area:
 | Logging, OpenTelemetry tracing | `references/observability.md` |
 | OpenAPI generation (validators or contracts), Swagger UI / Scalar docs page | `references/openapi.md` |
 | Unit/web/full-app tests | `references/testing.md` |
+| Architecture tests: `loadArchProject`, presets, layered rules, `app.rule`, `freeze`, package `/arch` rule packs | `references/architecture.md` |
 | Scaffolding, generate, build config, suffixes, `asena doctor`, `asena console` | `references/cli.md` |
 | Adapter choice, built-in middleware, Hono migration | `references/adapters.md` |
 

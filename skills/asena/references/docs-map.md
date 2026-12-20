@@ -91,3 +91,4 @@ Index of the full official documentation. Fetch any page as raw markdown from it
 | createTestApp | https://asena.sh/raw/testing/test-app.md | Boot the full app in a test, the @Inject(Class) closure walk, override components, assert HTTP |
 | createWebTest | https://asena.sh/raw/testing/web-test.md | Web layer only: real controllers/middleware, auto-mocked rest |
 | Testing Examples | https://asena.sh/raw/testing/examples.md | Patterns for controllers, services, WebSockets, middleware |
+| Architecture Testing | https://asena.sh/raw/testing/architecture.md | Architecture rules as bun tests: loadArchProject, presets, selections and assertions, layered rules, app.rule, freeze baselines, package rule packs |
