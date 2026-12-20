@@ -169,7 +169,8 @@ app.files()
   .shouldNot()
   .reference('console')
   .ignoring('src/scripts/**', 'one-off CLI scripts print to stdout')
-  .freeze('no-console');
+  .freeze('no-console')
+  .verify();
 ```
 
 Add an `ignoring` entry only for a violation the project actually has — here, files under `src/scripts/` that use `console`. An entry that matches nothing fails the rule (`unmatched ignoring(...) entry`), so a speculative or copied exception breaks the test; remove the entry once its violation is gone.
@@ -192,7 +193,7 @@ app.layered({
   },
   access: { web: ['service'], service: ['data'] },
   exhaustive: false,
-}).allowEmpty();
+}).allowEmpty().verify();
 ```
 
 - `access` lists the layers each layer may reach; access within a layer is always allowed; a layer missing from `access` may reach no other layer.
@@ -201,7 +202,7 @@ app.layered({
 - An empty layer fails unless `.allowEmpty()`.
 
 ```typescript
-app.onion({
+const onion = app.onion({
   domain: app.files().inFolder('src/domain/**'),
   application: app.files().inFolder('src/application/**'),
   adapters: {
@@ -210,7 +211,7 @@ app.onion({
   },
 });
 
-app.adhereToDiagram(
+const diagram = app.adhereToDiagram(
   'flowchart LR\n  Web --> Service\n  Service --> Data',
   {
     Web: app.controllers(),
@@ -224,7 +225,7 @@ const modules = app.modules('src/modules/*', {
   allow: { orders: ['catalog'] },
 });
 
-app.verify([...modules.rules()]);
+app.verify([onion, diagram, ...modules.rules()]);
 ```
 
 - An empty layer, ring or diagram node fails unless the rule gets `.allowEmpty()` — keep it on any layer built from an optional feature (`app.repositories()` in a project without Drizzle). `modules()` rules fail when the glob matches no folder.
@@ -251,7 +252,8 @@ app
       : { message: `${controller.name} declares ${count} routes; split it`, key: 'too-many-routes' };
   })
   .because('a large controller hides several resources')
-  .allowEmpty();
+  .allowEmpty()
+  .verify();
 ```
 
 `ArchFinding`: `{ message, file?, line?, key?, help? }`. `file` / `line` default to the subject's location. `key` identifies the finding inside a frozen baseline and defaults to `message` — set it whenever the message contains a count, a line number or other text that changes. The result is an ordinary `ArchRule`: `because`, `ignoring`, `allowEmpty`, `freeze` all apply, and an empty selection fails unless `.allowEmpty()`.
