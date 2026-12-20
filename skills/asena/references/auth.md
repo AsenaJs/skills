@@ -1,6 +1,6 @@
 # Auth
 
-Authentication with `@asenajs/asena-auth` (1.0.x): native server-side sessions (`@Auth`) and Better Auth (`@BetterAuth`) behind core's `@asenajs/asena/auth` contract. The contract's `@Protected` / `@Public` / `@Roles` marks become a route guard that answers 401 / 403 before route middlewares and validation run — identical on both adapters.
+Authentication with `@asenajs/asena-auth` (1.1.x): native server-side sessions (`@Auth`) and Better Auth (`@BetterAuth`) behind core's `@asenajs/asena/auth` contract. The contract's `@Protected` / `@Public` / `@Roles` marks become a route guard that answers 401 / 403 before route middlewares and validation run — identical on both adapters.
 
 ## Contents
 

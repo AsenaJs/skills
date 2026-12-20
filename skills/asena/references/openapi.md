@@ -1,6 +1,6 @@
 # OpenAPI
 
-Automatic OpenAPI 3.1 spec generation (`@asenajs/asena-openapi` 3.2.x) from existing validators and route context contracts — zero extra annotations.
+Automatic OpenAPI 3.1 spec generation (`@asenajs/asena-openapi` 3.3.x) from existing validators and route context contracts — zero extra annotations.
 
 ## Install & Quickstart
 

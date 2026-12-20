@@ -24,6 +24,8 @@ Testing utilities for AsenaJS (as of `@asenajs/asena` 0.13.x): unit-level depend
 | `createWebTest` | Testing a controller's routing, middlewares, validation | Real; non-web deps auto-mocked | Real |
 | `createTestApp` | Testing the whole application end to end | Real | Real |
 
+Architecture rules (layer boundaries, DI cycles, unresolved injections, package rule packs) are not a level of this table: they come from `@asenajs/asena/arch` and boot nothing — see `references/architecture.md`.
+
 `mockComponent` is fastest and covers most service-level tests. Reach for a harness only when the thing under test *is* framework behaviour: a route matching, a middleware short-circuiting, a validator rejecting a payload.
 
 ```typescript
